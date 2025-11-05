@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GTA 6 — Features</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .feature-card {
+            animation: scaleIn 0.6s ease-out forwards;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        @keyframes scaleIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Enhanced, punchy header animations */
+        .hero.animated-header { animation: headerZoom 0.6s cubic-bezier(0.16,1,0.3,1) both; transform-origin:center; }
+        .hero-content.animated-content { opacity:0; transform:translateY(24px) scale(0.99); animation: contentSlide 0.55s cubic-bezier(0.19,1,0.22,1) 0.08s both; }
+        .hero-title { display:inline-block; opacity:0; transform: translateY(8px) scale(0.92); animation: titlePop 0.45s cubic-bezier(0.16,1,0.3,1) 0.16s both; position:relative; overflow:hidden; }
+        .hero-title::after {
+            content: ""; position:absolute; left:-60%; top:0; height:100%; width:60%;
+            background:linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.22), rgba(255,255,255,0.06));
+            transform:skewX(-18deg); animation: shimmer 1.1s ease-out 0.5s both; pointer-events:none; opacity:0.95;
+        }
+
+        @keyframes headerZoom { 0%{ transform: scale(1.08); filter:brightness(0.9); } 60%{ transform: scale(1.02); filter:brightness(1.08); } 100%{ transform: scale(1); filter:brightness(1); } }
+        @keyframes contentSlide { to { opacity:1; transform:none; } }
+        @keyframes titlePop { 0%{ opacity:0; transform: translateY(8px) scale(0.92); } 60%{ transform: translateY(-4px) scale(1.05); } 100%{ opacity:1; transform:none; } }
+        @keyframes shimmer { to { left:120%; } }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero.animated-header, .hero-content.animated-content, .hero-title, .hero-title::after { animation: none !important; transform: none !important; opacity: 1 !important; }
+            .hero-title::after { display:none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Same navigation -->
+   <nav class="site-nav" aria-label="Main navigation" style="position:fixed;top:12px;left:16px;z-index:5;display:flex;gap:16px;">
+		<a href="index.html" style="color:#fff;text-decoration:none;font-weight:600;">Home</a>
+		<a href="gallery.html" style="color:#fff;text-decoration:none;opacity:0.9;">Gallery</a>
+		<a href="characters.html" style="color:#fff;text-decoration:none;">Characters</a>
+		<a href="vehicles.html" style="color:#fff;text-decoration:none;">Vehicles</a>
+		<a href="features.html" style="color:#fff;text-decoration:none;">Features</a>
+		<a href="map.html" style="color:#fff;text-decoration:none;">Map</a>
+		<a href="pre-order.html" style="color:#fff;text-decoration:none;">Pre-order</a>
+	</nav>
+
+    <header class="hero animated-header" style="min-height:38vh;background-image:url('features1.jpg');">
+        <div class="hero-overlay"></div>
+        <div class="hero-content animated-content">
+            <h1 class="hero-title">Features</h1>
+            <p class="hero-sub">What's new in GTA 6</p>
+        </div>
+    </header>
+
+    <main style="padding:40px 20px;">
+        <div class="container">
+            <div class="news-grid" style="grid-template-columns: repeat(auto-fit,minmax(300px,1fr));">
+                <div class="feature-card news-card">
+                    <h3>Dynamic Weather System</h3>
+                    <p>Experience realistic weather patterns that affect gameplay.</p>
+                </div>
+                <div class="feature-card news-card">
+                    <h3>Enhanced AI</h3>
+                    <p>More realistic NPC behavior and interactions.</p>
+                </div>
+                <div class="feature-card news-card">
+                    <h3>Improved Combat</h3>
+                    <p>Refined shooting mechanics and melee combat system.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2025 Rockstar Games. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

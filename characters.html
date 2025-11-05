@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GTA 6 — Characters</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .character-card {
+            animation: slideIn 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .character-card:nth-child(2) { animation-delay: 0.2s; }
+        .character-card:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes slideIn {
+            to { opacity: 1; transform: none; }
+        }
+
+        /* Faster header animations */
+        .hero {
+            animation: headerZoom 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transform-origin: center;
+        }
+        
+        .hero-content {
+            animation: contentSlide 0.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        
+        .hero-title {
+            animation: titlePop 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        @keyframes headerZoom {
+            0% { 
+                transform: scale(1.2);
+                filter: brightness(0.5);
+            }
+            50% {
+                filter: brightness(1.2);
+            }
+            100% { 
+                transform: scale(1);
+                filter: brightness(1);
+            }
+        }
+        
+        @keyframes contentSlide {
+            0% { 
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            100% { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes titlePop {
+            0% { 
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+            }
+            60% { 
+                transform: scale(1.05) translateY(-2px);
+            }
+            100% { 
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main navigation" style="position:fixed;top:12px;left:16px;z-index:5;display:flex;gap:16px;">
+        <a href="index.html" style="color:#fff;text-decoration:none;">Home</a>
+        <a href="gallery.html" style="color:#fff;text-decoration:none;">Gallery</a>
+        <a href="characters.html" style="color:#fff;text-decoration:none;opacity:0.9;">Characters</a>
+        <a href="vehicles.html" style="color:#fff;text-decoration:none;">Vehicles</a>
+        <a href="features.html" style="color:#fff;text-decoration:none;">Features</a>
+        <a href="map.html" style="color:#fff;text-decoration:none;">Map</a>
+        <a href="pre-order.html" style="color:#fff;text-decoration:none;">Pre-order</a>
+    </nav>
+
+    <header class="hero" style="min-height:38vh;background-image:url('characters4.jpg');">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Characters</h1>
+            <p class="hero-sub">Meet the cast of GTA 6</p>
+        </div>
+    </header>
+
+    <main style="padding:40px 20px;">
+        <div class="container">
+            <div class="news-grid" style="grid-template-columns: repeat(auto-fit,minmax(280px,1fr));">
+                <div class="character-card news-card">
+                    <img src="characters1.jpg" alt="Character 1" style="width:100%;margin-bottom:15px;border-radius:8px;">
+                    <h3>Lucia</h3>
+                    <p>A fierce and determined protagonist with a complex past.</p>
+                </div>
+                <div class="character-card news-card">
+                    <img src="characters2.jpg" alt="Character 2" style="width:100%;margin-bottom:15px;border-radius:8px;">
+                    <h3>Jason</h3>
+                    <p>A skilled strategist with connections across Vice City.</p>
+                </div>
+                <div class="character-card news-card">
+                    <img src="characters3.jpg" alt="Character 3" style="width:100%;margin-bottom:15px;border-radius:8px;">
+                    <h3>Marcus</h3>
+                    <p>The underground kingpin pulling strings from the shadows.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2025 Rockstar Games. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

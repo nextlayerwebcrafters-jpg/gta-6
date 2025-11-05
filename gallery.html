@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>GTA 6 — Gallery</title>
+	<link rel="stylesheet" href="styles.css" />
+	<style>
+		/* Header animations: quick zoom + content slide + title pop + shimmer */
+		.hero.animated-header{ animation: headerZoom 0.7s cubic-bezier(0.16,1,0.3,1) both; transform-origin:center; }
+
+		.hero-content.animated-content{ opacity:0; transform: translateY(28px) scale(0.98); animation: contentSlide 0.6s cubic-bezier(0.19,1,0.22,1) 0.08s both; }
+
+		.hero-title { display:inline-block; opacity:0; transform: scale(0.88) translateY(8px); animation: titlePop 0.45s cubic-bezier(0.16,1,0.3,1) 0.16s both; position:relative; overflow:hidden; }
+		/* shimmer */
+		.hero-title::after{
+			content:""; position:absolute; left:-60%; top:0; height:100%; width:60%; background:linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.22), rgba(255,255,255,0.06)); transform:skewX(-20deg);
+			animation: shimmer 1.2s ease-out 0.5s both;
+			pointer-events:none;
+			opacity:0.9;
+		}
+
+		@keyframes headerZoom{ from{ transform: scale(1.08) } to{ transform: scale(1) } }
+		@keyframes contentSlide{ to{ opacity:1; transform: none } }
+		@keyframes titlePop{ 0%{ opacity:0; transform:scale(0.88) translateY(8px) } 60%{ transform: scale(1.03) translateY(-4px) } 100%{ opacity:1; transform:none } }
+		@keyframes shimmer{ to{ left:120% } }
+
+		@media (prefers-reduced-motion: reduce){
+			.hero.animated-header, .hero-content.animated-content, .hero-title, .hero-title::after { animation: none !important; transform: none !important; opacity: 1 !important; }
+			.hero-title::after{ display:none; }
+		}
+	</style>
+</head>
+<body>
+	<nav class="site-nav" aria-label="Main navigation" style="position:fixed;top:12px;left:16px;z-index:5;display:flex;gap:16px;">
+		<a href="index.html" style="color:#fff;text-decoration:none;font-weight:600;">Home</a>
+		<a href="gallery.html" style="color:#fff;text-decoration:none;opacity:0.9;">Gallery</a>
+		<a href="characters.html" style="color:#fff;text-decoration:none;">Characters</a>
+		<a href="vehicles.html" style="color:#fff;text-decoration:none;">Vehicles</a>
+		<a href="features.html" style="color:#fff;text-decoration:none;">Features</a>
+		<a href="map.html" style="color:#fff;text-decoration:none;">Map</a>
+		<a href="pre-order.html" style="color:#fff;text-decoration:none;">Pre-order</a>
+	</nav>
+
+	<header class="hero animated-header" style="min-height:38vh;display:flex;align-items:center;justify-content:center;padding-top:32px;background-image:url('gallery\ back\ pic.jpg');background-size:cover;background-position:center;">
+		<div class="hero-overlay"></div>
+		<div class="hero-content animated-content" style="max-width:1100px;">
+			<h1 class="hero-title">Gallery</h1>
+			<p class="hero-sub" style="opacity:0.9;color:var(--muted)">A few snapshots and concept shots. Replace placeholders with real images.</p>
+		</div>
+	</header>
+
+	<main style="background-image: linear-gradient(rgba(6,6,6,0.55), rgba(6,6,6,0.7)), url('gallery-main.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; padding: 40px 20px;">
+		<section class="section">
+			<div class="container">
+				<h2 style="margin-bottom:18px">Shots & Concepts</h2>
+				<!-- expanded thumbnail grid (more small pics) -->
+				<div class="news-grid" style="grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap:12px;">
+					<!-- Larger preview images -->
+					<figure style="background:rgba(255,255,255,0.02);border-radius:10px;overflow:hidden;">
+						<img src="10.jpg" alt="GTA 6 shot 1" style="width:100%;display:block;">
+					</figure>
+					<figure style="background:rgba(255,255,255,0.02);border-radius:10px;overflow:hidden;">
+						<img src="2.jpg" alt="GTA 6 shot 2" style="width:100%;display:block;">
+					</figure>
+					<!-- Thumbnails / min pics -->
+					<figure style="background:rgba(255,255,255,0.02);border-radius:10px;overflow:hidden;">
+						<img src="3.jpg" alt="thumb 1" style="width:100%;height:110px;object-fit:cover;display:block;">
+					</figure>
+					<figure style="background:rgba(255,255,255,0.02);border-radius:10px;overflow:hidden;">
+						<img src="4.jpg" alt="thumb 2" style="width:100%;height:110px;object-fit:cover;display:block;">
+					</figure>
+					<figure style="background:rgba(255,255,255,0.02);border-radius:10px;overflow:hidden;">
+						<img src="5.jpg" alt="thumb 3" style="width:100%;height:110px;object-fit:cover;display:block;">
+					</figure>
+					<figure style="background:rgba(255,255,255,0.02);border-radius:10px;overflow:hidden;">
+						<img src="6.jpg" alt="thumb 4" style="width:100%;height:110px;object-fit:cover;display:block;">
+					</figure>
+					<figure style="background:rgba(255,255,255,0.02);border-radius:10px;overflow:hidden;">
+						<img src="7.jpg" alt="thumb 5" style="width:100%;height:110px;object-fit:cover;display:block;">
+					</figure>
+					<figure style="background:rgba(255,255,255,0.02);border-radius:10px;overflow:hidden;">
+						<img src="8.jpg" alt="thumb 6" style="width:100%;height:110px;object-fit:cover;display:block;">
+					</figure>
+					<figure style="background:rgba(255,255,255,0.02);border-radius:10px;overflow:hidden;">
+						<img src="9.jpg" alt="thumb 7" style="width:100%;height:110px;object-fit:cover;display:block;">
+					</figure>
+					<figure style="background:rgba(255,255,255,0.02);border-radius:10px;overflow:hidden;">
+						<img src="11.jpg" alt="thumb 8" style="width:100%;height:110px;object-fit:cover;display:block;">
+					</figure>
+				</div>
+
+				<div style="margin-top:22px;">
+					<a href="index.html" class="cta" style="padding:10px 14px;border-radius:8px;text-decoration:none;display:inline-block;">Back to Home</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<p>© 2025 Rockstar Games. All Rights Reserved.</p>
+	</footer>
+
+	<script src="script.js"></script>
+</body>
+</html>
